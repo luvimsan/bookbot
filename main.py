@@ -13,7 +13,11 @@ def print_pretty_list(lists: list[CharacterCount]):
             print(f"{char}: {num}")
 
 def main():
-    bookpath: str = "books/frankenstein.txt"
+    if len(sys.argv) != 2:
+        print(f"Usage: python3 {sys.argv[0]} <path_to_book>")
+        exit(1)
+
+    bookpath: str = sys.argv[1]
     book_content: str = get_book_text(bookpath)
     num_words: int = get_num_words(book_content)
     num_chars: dict[str, int] = get_num_chars(book_content)
